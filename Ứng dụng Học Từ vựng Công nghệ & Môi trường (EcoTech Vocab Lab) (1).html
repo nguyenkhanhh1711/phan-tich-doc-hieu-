@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTech Vocab Lab — Học Từ Vựng Công Nghệ & Môi Trường</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display:ital,wght@1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Bảng màu lấy cảm hứng từ ảnh mẫu Monday Information */
+      --bg-sky: #ddf2fa;
+      --bg-cream: #faf8ee;
+      --grid-line: rgba(145, 196, 131, 0.34);
+      --lime-pill: #9ecf1e;
+      --lime-hover: #aee026;
+      --teal-deep: #185e54;
+      --teal-mid: #1f7a6c;
+      --tape-blue: #46a8e0;
+      --tape-blue-dark: #2b8bc2;
+      --ink-black: #111827;
+      --surface: #ffffff;
+      --surface-tint: #f6fbf6;
+      --text-main: #111827;
+      --text-sub: #2d4644;
+      --text-muted: #5a7471;
+
+      --shadow-hard: 4px 4px 0px #111827;
+      --shadow-hard-sm: 3px 3px 0px #111827;
+      --shadow-hard-lg: 6px 6px 0px #111827;
+
+      --success-bg: #e7f9ed;
+      --success-border: #15803d;
+      --success-text: #14532d;
+      --warn-bg: #fef9c3;
+      --warn-border: #b45309;
+      --warn-text: #78350f;
+      --error-bg: #ffe4e6;
+      --error-border: #be123c;
+      --error-text: #881337;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      /* Nền chuyển sắc xanh trời nhạt + kem ấm + tia sáng chéo giống ảnh mẫu */
+      background-color: var(--bg-cream);
+      background-image:
+        linear-gradient(125deg, rgba(221, 242, 250, 0.92) 0%, rgba(255, 255, 255, 0.85) 36%, rgba(250, 248, 238, 0.88) 64%, rgba(221, 242, 250, 0.95) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Lớp lưới vở ô ly (Graph-paper grid) phủ nền */
+    .graph-grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, var(--grid-line) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 95% 90% at 50% 40%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.25) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 40%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.25) 100%);
+    }
+
+    /* Họa tiết dấu cộng pixel (+) và ô vuông xanh trang trí nền */
+    .pixel-decor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.88;
+    }
+
+    .pixel-decor.top-left {
+      top: 76px;
+      left: 24px;
+      width: 110px;
+      height: 110px;
+    }
+
+    .pixel-decor.bottom-right {
+      bottom: 24px;
+      right: 24px;
+      width: 120px;
+      height: 120px;
+    }
+
+    @media (max-width: 768px) {
+      .pixel-decor {
+        opacity: 0.45;
+        transform: scale(0.75);
+      }
+    }
+
+    /* Thanh điều hướng trên cùng */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Logo / Tiêu đề phong cách Monday Information */
+    .collage-brand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      user-select: none;
+    }
+
+    .brand-lime-pill {
+      background: var(--lime-pill);
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      padding: 4px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--teal-deep);
+      letter-spacing: -0.02em;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-serif-sub {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink-black);
+      margin-left: -6px;
+      margin-top: 12px;
+      text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95), 0 0 2px #ffffff;
+      position: relative;
+      z-index: 3;
+    }
+
+    .tape-mini {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .tape-mini.tr {
+      top: -4px;
+      right: 2px;
+      transform: rotate(14deg);
+    }
+
+    .tape-mini.bl {
+      bottom: -2px;
+      left: 0px;
+      transform: rotate(-18deg);
+    }
+
+    /* Khu vực điều khiển giọng đọc, âm thanh & điểm số trên Topbar */
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 2px solid var(--ink-black);
+      border-radius: 999px;
+      padding: 4px 10px 4px 12px;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .voice-select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 155px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-test-voice {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      border: 1.5px solid var(--ink-black);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-test-voice:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-sfx-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-black);
+      background: var(--tape-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      transition: all 0.15s ease;
+    }
+
+    .btn-sfx-toggle.muted {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--teal-deep);
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    /* Container chính */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero Banner Collage theo đúng mẫu Monday Information */
+    .hero-collage-banner {
+      position: relative;
+      max-width: 660px;
+      margin: 4px auto 26px;
+      padding: 14px 20px 22px;
+      text-align: center;
+    }
+
+    .hero-lime-box {
+      display: inline-block;
+      background: var(--lime-pill);
+      border: 2.5px solid var(--ink-black);
+      border-radius: 999px;
+      padding: 10px 38px;
+      box-shadow: var(--shadow-hard);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-lime-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--teal-deep);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 640px) {
+      .hero-lime-title {
+        font-size: 2.2rem;
+      }
+    }
+
+    .hero-serif-overlay {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-size: 1.95rem;
+      color: #ffffff;
+      -webkit-text-stroke: 1.4px var(--ink-black);
+      text-shadow: 3px 3px 0px var(--ink-black);
+      margin-top: -16px;
+      position: relative;
+      z-index: 3;
+      letter-spacing: 0.01em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-serif-overlay {
+        font-size: 2.55rem;
+        margin-top: -20px;
+      }
+    }
+
+    .hero-tape-sticker {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(2px 3px 0px rgba(17, 24, 39, 0.35));
+    }
+
+    .hero-tape-sticker.top-right {
+      top: -6px;
+      right: 12%;
+      transform: rotate(15deg);
+    }
+
+    .hero-tape-sticker.bottom-left {
+      bottom: 2px;
+      left: 11%;
+      transform: rotate(-18deg);
+    }
+
+    @media (max-width: 520px) {
+      .hero-tape-sticker {
+        width: 48px;
+        height: 48px;
+      }
+      .hero-tape-sticker.top-right { right: 2%; }
+      .hero-tape-sticker.bottom-left { left: 2%; }
+    }
+
+    /* Hệ thống 4 Tabs chính */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 22px;
+      border: 2px solid var(--ink-black);
+      box-shadow: var(--shadow-hard);
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: var(--surface-tint);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #e3f5e8;
+      border-color: var(--ink-black);
+    }
+
+    .tab-btn.active {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      border: 2px solid var(--ink-black);
+      box-shadow: var(--shadow-hard-sm);
+      transform: translate(-1px, -1px);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.93rem;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       TAB 1: FLASHCARD (MẶT TRƯỚC TIẾNG VIỆT -> MẶT SAU TIẾNG ANH + AUDIO)
+       ========================================================================= */
+    .fc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--surface);
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 2px solid var(--ink-black);
+      box-shadow: var(--shadow-hard-sm);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      background: #eef9f0;
+      transform: translateY(-1px);
+    }
+
+    .chip-btn.active {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      box-shadow: 2px 2px 0px var(--ink-black);
+    }
+
+    .fc-progress-text {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      background: #e6f7f4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-black);
+    }
+
+    /* Khung thẻ 3D Flip */
+    .flashcard-stage {
+      perspective: 1400px;
+      max-width: 680px;
+      margin: 0 auto 22px;
+      position: relative;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 365px;
+      transition: transform 0.58s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 26px;
+      padding: 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2.5px solid var(--ink-black);
+      box-shadow: var(--shadow-hard-lg);
+    }
+
+    /* Mặt trước: Tiếng Việt */
+    .fc-front {
+      background: linear-gradient(155deg, #ffffff 0%, #f4fbe8 62%, #e3f5fc 100%);
+    }
+
+    /* Mặt sau: Tiếng Anh + IPA + Audio + Ví dụ */
+    .fc-back {
+      background: linear-gradient(155deg, #ffffff 0%, #e6f6fd 58%, #eefae4 100%);
+      transform: rotateY(180deg);
+    }
+
+    .fc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1.5px solid var(--ink-black);
+    }
+
+    .topic-tag.tech {
+      background: #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .topic-tag.env {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-black);
+    }
+
+    .status-pill.mastered {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-pill.learning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .fc-center {
+      text-align: center;
+      padding: 12px 8px;
+    }
+
+    .fc-side-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .fc-vi-meaning {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .fc-vi-meaning {
+        font-size: 2.15rem;
+      }
+    }
+
+    .fc-pos-badge {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--teal-deep);
+      border: 1.5px solid var(--ink-black);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .fc-en-word {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .fc-en-word {
+        font-size: 2.25rem;
+      }
+    }
+
+    .fc-ipa {
+      font-family: 'Lucida Sans Unicode', 'DejaVu Sans', sans-serif;
+      font-size: 1.05rem;
+      color: var(--tape-blue-dark);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .fc-audio-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-voice {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-black);
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      transition: all 0.15s ease;
+    }
+
+    .btn-voice:hover {
+      background: var(--lime-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-voice.slow {
+      background: #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .btn-voice.slow:hover {
+      background: #7dd3fc;
+    }
+
+    .fc-example-box {
+      background: #ffffff;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 16px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .fc-example-box .en {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .fc-example-box .vi {
+      color: var(--text-sub);
+      font-size: 0.86rem;
+    }
+
+    .fc-card-bottom {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    /* Thanh điều khiển dưới Flashcard */
+    .fc-controls {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fc-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink-black);
+    }
+
+    .btn-action:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
+    .btn-action.primary {
+      background: var(--tape-blue);
+      color: #ffffff;
+    }
+
+    .btn-action.success-mark.active {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+    }
+
+    .btn-action.warn-mark.active {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* =========================================================================
+       TAB 2: BẢNG TỪ VỰNG (VOCABULARY TABLE)
+       ========================================================================= */
+    .table-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 14px;
+      border: 2px solid var(--ink-black);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: var(--shadow-hard-sm);
+      outline: none;
+    }
+
+    .search-input:focus {
+      background: #f8fdf8;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .table-card {
+      background: var(--surface);
+      border-radius: 22px;
+      border: 2px solid var(--ink-black);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    thead th {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 15px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--ink-black);
+    }
+
+    tbody td {
+      padding: 15px 16px;
+      border-bottom: 1.5px solid #e2ece9;
+      vertical-align: top;
+      font-size: 0.93rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f6fbf5;
+    }
+
+    .td-word-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-speaker {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink-black);
+      background: #bae6fd;
+      color: #0c4a6e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .mini-speaker:hover {
+      background: var(--lime-pill);
+      transform: scale(1.06);
+    }
+
+    .word-main-text {
+      font-weight: 800;
+      color: var(--teal-deep);
+      font-size: 1rem;
+    }
+
+    .ipa-cell {
+      font-family: 'Lucida Sans Unicode', 'DejaVu Sans', sans-serif;
+      color: var(--tape-blue-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .pos-cell {
+      font-style: italic;
+      font-weight: 800;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .meaning-cell {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .example-cell .en {
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .example-cell .vi {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================================
+       TAB 3: LUYỆN NGHE & TRẮC NGHIỆM (LISTENING & QUIZ)
+       ========================================================================= */
+    .listening-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .listen-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 2px solid var(--ink-black);
+      padding: 24px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .listen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .listen-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .audio-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #eef9fc;
+      border: 2px solid var(--ink-black);
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .btn-audio-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink-black);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-audio-ctrl.play {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+    }
+
+    .btn-audio-ctrl:hover {
+      transform: translateY(-1px);
+    }
+
+    .audio-status-indicator {
+      margin-left: auto;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+
+    .transcript-box {
+      display: none;
+      background: var(--surface-tint);
+      border: 2px dashed var(--ink-black);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+    }
+
+    .transcript-box.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .transcript-box .en-script {
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 8px;
+    }
+
+    .transcript-box .en-script mark {
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--ink-black);
+    }
+
+    .transcript-box .vi-script {
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      border-top: 1.5px solid #d5e5e2;
+      padding-top: 8px;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .quiz-item {
+      background: #fafdfb;
+      border: 2px solid var(--ink-black);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quiz-q-text {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--ink-black);
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: #eef9f0;
+      transform: translateX(2px);
+    }
+
+    .quiz-opt-btn .opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-black);
+      background: #bae6fd;
+      color: #0c4a6e;
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 800;
+      box-shadow: 2px 2px 0px var(--success-border);
+    }
+
+    .quiz-opt-btn.correct .opt-key {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #14532d;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong .opt-key {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #881337;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      border: 1.5px solid var(--ink-black);
+    }
+
+    .quiz-feedback.show {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .quiz-feedback.no {
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    /* =========================================================================
+       TAB 4: LUYỆN ĐẶT CÂU / DỊCH VIỆT - ANH (SENTENCE BUILDING)
+       ========================================================================= */
+    .writing-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .writing-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .write-card {
+      background: var(--surface);
+      border: 2px solid var(--ink-black);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-hard);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .write-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .write-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tape-blue-dark);
+    }
+
+    .target-keyword-pill {
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--lime-pill);
+      color: var(--teal-deep);
+      border: 1.5px solid var(--ink-black);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .vi-prompt-text {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .write-textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--ink-black);
+      background: #fafdfb;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    .write-textarea:focus {
+      background: #ffffff;
+      box-shadow: 3px 3px 0px var(--lime-pill);
+    }
+
+    .btn-check-sentence {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--ink-black);
+      background: var(--tape-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 0.14s ease;
+    }
+
+    .btn-check-sentence:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink-black);
+    }
+
+    .write-result-box {
+      display: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      background: #eef9fc;
+      border: 2px solid var(--ink-black);
+      color: var(--text-main);
+    }
+
+    .write-result-box.show {
+      display: block;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .kw-check-status {
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ink-black);
+      font-size: 0.84rem;
+    }
+
+    .kw-check-status.found {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .kw-check-status.missing {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .sample-answer-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sample-en {
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+
+    .grammar-tip {
+      color: var(--text-sub);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lớp lưới vở ô ly & họa tiết dấu cộng pixel giống mẫu -->
+  <div class="graph-grid-bg"></div>
+
+  <!-- Dấu cộng pixel góc trên trái -->
+  <svg class="pixel-decor top-left" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <!-- Dấu cộng lớn màu xanh chanh -->
+    <rect x="44" y="12" width="12" height="24" fill="#9ECF1E"/>
+    <rect x="44" y="48" width="12" height="24" fill="#9ECF1E"/>
+    <rect x="20" y="36" width="24" height="12" fill="#9ECF1E"/>
+    <rect x="56" y="36" width="24" height="12" fill="#9ECF1E"/>
+    <!-- Dấu cộng nhỏ màu xanh ngọc đậm -->
+    <rect x="14" y="72" width="8" height="14" fill="#185E54"/>
+    <rect x="14" y="94" width="8" height="14" fill="#185E54"/>
+    <rect x="0" y="86" width="14" height="8" fill="#185E54"/>
+    <rect x="22" y="86" width="14" height="8" fill="#185E54"/>
+    <!-- Ô vuông xanh da trời -->
+    <rect x="86" y="18" width="10" height="10" fill="#46A8E0"/>
+    <rect x="96" y="64" width="10" height="10" fill="#46A8E0"/>
+  </svg>
+
+  <!-- Dấu cộng pixel góc dưới phải -->
+  <svg class="pixel-decor bottom-right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+    <rect x="52" y="36" width="12" height="24" fill="#9ECF1E"/>
+    <rect x="52" y="72" width="12" height="24" fill="#9ECF1E"/>
+    <rect x="28" y="60" width="24" height="12" fill="#9ECF1E"/>
+    <rect x="64" y="60" width="24" height="12" fill="#9ECF1E"/>
+    <rect x="94" y="16" width="8" height="14" fill="#185E54"/>
+    <rect x="94" y="38" width="8" height="14" fill="#185E54"/>
+    <rect x="80" y="30" width="14" height="8" fill="#185E54"/>
+    <rect x="102" y="30" width="14" height="8" fill="#185E54"/>
+    <rect x="16" y="84" width="10" height="10" fill="#46A8E0"/>
+    <rect x="22" y="24" width="10" height="10" fill="#46A8E0"/>
+  </svg>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="collage-brand">
+        <!-- Băng dính xanh mini góc trái dưới -->
+        <svg class="tape-mini bl" viewBox="0 0 60 60" fill="none">
+          <path d="M24 4L36 4L33 24L53 16L56 28L36 33L52 46L44 55L30 40L18 55L9 47L24 33L5 27L9 15L26 23L24 4Z" fill="#46A8E0"/>
+        </svg>
+        <span class="brand-lime-pill">EcoTech</span>
+        <span class="brand-serif-sub">Vocab Lab</span>
+        <!-- Băng dính xanh mini góc phải trên -->
+        <svg class="tape-mini tr" viewBox="0 0 60 60" fill="none">
+          <path d="M24 4L36 4L33 24L53 16L56 28L36 33L52 46L44 55L30 40L18 55L9 47L24 33L5 27L9 15L26 23L24 4Z" fill="#46A8E0"/>
+        </svg>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Bộ chọn giọng đọc tự nhiên -->
+        <div class="voice-picker-wrap" title="Chọn giọng đọc tiếng Anh tự nhiên nhất trên thiết bị của bạn">
+          <span style="font-size:0.85rem;">🎙️</span>
+          <select id="voiceSelect" class="voice-select" aria-label="Chọn giọng đọc tiếng Anh">
+            <option value="">Đang tải giọng...</option>
+          </select>
+          <button type="button" id="testVoiceBtn" class="btn-test-voice">Nghe thử</button>
+        </div>
+
+        <!-- Nút Bật/Tắt Hiệu ứng âm thanh Đúng/Sai -->
+        <button type="button" id="sfxToggleBtn" class="btn-sfx-toggle" title="Bật/Tắt hiệu ứng âm thanh khi chọn đáp án">
+          🔔 Âm thanh: Bật
+        </button>
+
+        <div class="stat-pill" title="Số thẻ Flashcard đã đánh dấu thuộc">
+          <span>🌱 Thuộc:</span>
+          <strong id="masteredCount">0</strong>/20
+        </div>
+        <div class="stat-pill" title="Điểm bài tập Luyện nghe">
+          <span>🎧 Nghe:</span>
+          <strong id="quizScoreCount">0</strong>/8
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Collage Title giống hệt phong cách Monday Information -->
+    <div class="hero-collage-banner">
+      <!-- Băng dính giấy xanh da trời góc trên phải -->
+      <svg class="hero-tape-sticker top-right" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <defs>
+          <filter id="paperGrain1" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" result="noise"/>
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.14 0"/>
+            <feComposite in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+        <path d="M40 5 L60 7 L56 38 L88 26 L94 45 L61 53 L87 75 L73 91 L50 66 L30 92 L14 78 L39 54 L8 44 L14 25 L43 38 Z" fill="#46A8E0"/>
+        <path d="M40 5 L60 7 L56 38 L88 26 L94 45 L61 53 L87 75 L73 91 L50 66 L30 92 L14 78 L39 54 L8 44 L14 25 L43 38 Z" fill="#ffffff" filter="url(#paperGrain1)"/>
+      </svg>
+
+      <div class="hero-lime-box">
+        <div class="hero-lime-title">EcoTech &amp; Green</div>
+      </div>
+      <div class="hero-serif-overlay">Vocabulary Lab</div>
+
+      <!-- Băng dính giấy xanh da trời góc dưới trái -->
+      <svg class="hero-tape-sticker bottom-left" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M40 5 L60 7 L56 38 L88 26 L94 45 L61 53 L87 75 L73 91 L50 66 L30 92 L14 78 L39 54 L8 44 L14 25 L43 38 Z" fill="#46A8E0"/>
+      </svg>
+    </div>
+
+    <!-- 4 Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist" aria-label="Các phần học từ vựng">
+      <button type="button" class="tab-btn active" data-tab="flashcard">
+        <span>🗂️</span>
+        <span>1. Flashcard</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="table">
+        <span>📋</span>
+        <span>2. Bảng từ vựng</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="listening">
+        <span>🎧</span>
+        <span>3. Luyện nghe</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="writing">
+        <span>✍️</span>
+        <span>4. Đặt câu dịch</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: FLASHCARD
+         ===================================================================== -->
+    <section id="tab-flashcard" class="tab-pane active">
+      <div class="section-header">
+        <h1 class="section-title">Thẻ ghi nhớ chủ động (Active Recall)</h1>
+        <p class="section-desc">Nhìn nghĩa tiếng Việt ở mặt trước để tự nhớ lại từ tiếng Anh, sau đó bấm lật thẻ (hoặc nhấn phím <strong>Space</strong>) để kiểm tra và nghe giọng đọc tự nhiên.</p>
+      </div>
+
+      <div class="fc-toolbar">
+        <div class="filter-group" id="fcFilterGroup">
+          <button type="button" class="chip-btn active" data-fc-filter="all">Tất cả (20)</button>
+          <button type="button" class="chip-btn" data-fc-filter="tech">💻 Công nghệ (10)</button>
+          <button type="button" class="chip-btn" data-fc-filter="env">🌿 Môi trường (10)</button>
+          <button type="button" class="chip-btn" data-fc-filter="review">📌 Cần ôn lại</button>
+        </div>
+        <div class="fc-progress-text" id="fcCounter">Thẻ 1 / 20</div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard-inner" id="flashcardInner" tabindex="0" role="button" aria-label="Bấm để lật thẻ từ vựng">
+          <!-- Mặt trước: Nghĩa tiếng Việt -->
+          <div class="fc-face fc-front">
+            <div class="fc-card-top">
+              <span class="topic-tag tech" id="fcFrontTopic">💻 Công nghệ</span>
+              <span class="status-pill learning" id="fcFrontStatus">Đang học</span>
+            </div>
+
+            <div class="fc-center">
+              <div class="fc-side-label">Nghĩa tiếng Việt (Hãy thử nhớ từ tiếng Anh)</div>
+              <div class="fc-vi-meaning" id="fcViText">Trí tuệ nhân tạo</div>
+              <span class="fc-pos-badge" id="fcPosText">n. (cụm danh từ)</span>
+            </div>
+
+            <div class="fc-card-bottom">
+              👆 Chạm vào thẻ hoặc nhấn phím <strong>Space</strong> để lật xem đáp án &amp; nghe phát âm
+            </div>
+          </div>
+
+          <!-- Mặt sau: Tiếng Anh + IPA + Voice + Ví dụ -->
+          <div class="fc-face fc-back">
+            <div class="fc-card-top">
+              <span class="topic-tag tech" id="fcBackTopic">💻 Công nghệ</span>
+              <span class="status-pill learning" id="fcBackStatus">Đang học</span>
+            </div>
+
+            <div class="fc-center">
+              <div class="fc-en-word" id="fcEnText">artificial intelligence</div>
+              <div class="fc-ipa" id="fcIpaText">/ˌɑː.tɪˈfɪʃ.əl ɪnˈtel.ɪ.dʒəns/</div>
+
+              <div class="fc-audio-row">
+                <button type="button" class="btn-voice" id="fcSpeakNormal">
+                  <span>🔊</span>
+                  <span>Đọc tự nhiên (1.0x)</span>
+                </button>
+                <button type="button" class="btn-voice slow" id="fcSpeakSlow">
+                  <span>🐢</span>
+                  <span>Đọc chậm (0.75x)</span>
+                </button>
+              </div>
+
+              <div class="fc-example-box">
+                <div class="en" id="fcExEn">Artificial intelligence helps doctors detect diseases earlier.</div>
+                <div class="vi" id="fcExVi">Trí tuệ nhân tạo giúp các bác sĩ phát hiện bệnh sớm hơn.</div>
+              </div>
+            </div>
+
+            <div class="fc-card-bottom">
+              🔄 Bấm vào thẻ để quay lại mặt tiếng Việt
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-controls">
+        <div class="fc-nav-row">
+          <button type="button" class="btn-action" id="fcPrevBtn">← Thẻ trước</button>
+          <button type="button" class="btn-action primary" id="fcFlipBtn">🔄 Lật thẻ</button>
+          <button type="button" class="btn-action" id="fcNextBtn">Thẻ sau →</button>
+          <button type="button" class="btn-action" id="fcShuffleBtn">🔀 Đảo thứ tự</button>
+        </div>
+        <div class="fc-nav-row">
+          <button type="button" class="btn-action success-mark" id="fcMarkMasteredBtn">✅ Đã thuộc từ này</button>
+          <button type="button" class="btn-action warn-mark" id="fcMarkReviewBtn">📌 Đánh dấu cần ôn lại</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: BẢNG TỪ VỰNG (VOCABULARY TABLE)
+         ===================================================================== -->
+    <section id="tab-table" class="tab-pane">
+      <div class="section-header">
+        <h1 class="section-title">Bảng tổng hợp 20 từ vựng trọng tâm</h1>
+        <p class="section-desc">Tra cứu nhanh phiên âm IPA, từ loại, nghĩa tiếng Việt, ví dụ song ngữ và bấm vào nút loa để nghe giọng đọc chuẩn.</p>
+      </div>
+
+      <div class="table-controls">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="tableSearchInput" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt...">
+        </div>
+
+        <div class="filter-group" id="tableFilterGroup">
+          <button type="button" class="chip-btn active" data-tbl-filter="all">Tất cả (20)</button>
+          <button type="button" class="chip-btn" data-tbl-filter="tech">💻 Công nghệ (10)</button>
+          <button type="button" class="chip-btn" data-tbl-filter="env">🌿 Môi trường (10)</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Từ vựng &amp; Phát âm</th>
+                <th style="width: 18%;">Phiên âm IPA</th>
+                <th style="width: 9%;">Loại từ</th>
+                <th style="width: 20%;">Nghĩa tiếng Việt</th>
+                <th style="width: 29%;">Ví dụ song ngữ</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: LUYỆN NGHE & TRẮC NGHIỆM (LISTENING & QUIZ)
+         ===================================================================== -->
+    <section id="tab-listening" class="tab-pane">
+      <div class="section-header">
+        <h1 class="section-title">Luyện nghe hội thoại &amp; Đoạn văn ngắn</h1>
+        <p class="section-desc">Bấm <strong>Nghe</strong> (hoặc <strong>Nghe chậm 0.78x</strong>) để nghe đoạn hội thoại với ngữ điệu tự nhiên ngắt nghỉ theo từng câu, sau đó chọn đáp án đúng và lắng nghe phản hồi âm thanh.</p>
+      </div>
+
+      <div class="listening-list" id="listeningContainer"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: LUYỆN ĐẶT CÂU / DỊCH VIỆT - ANH (SENTENCE BUILDING)
+         ===================================================================== -->
+    <section id="tab-writing" class="tab-pane">
+      <div class="section-header">
+        <h1 class="section-title">Luyện đặt câu &amp; Dịch Việt – Anh</h1>
+        <p class="section-desc">Tự viết câu tiếng Anh tương ứng với câu tiếng Việt bên dưới (sử dụng đúng từ khóa gợi ý), sau đó bấm <strong>Kiểm tra &amp; Xem gợi ý</strong> để nhận phản hồi ngay lập tức.</p>
+      </div>
+
+      <div class="writing-list" id="writingContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. BỘ TỔNG HỢP HIỆU ỨNG ÂM THANH (WEB AUDIO API SOUND EFFECTS)
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let isMuted = false;
+
+      function getCtx() {
+        if (!ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            ctx = new AudioContext();
+          }
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume();
+        }
+        return ctx;
+      }
+
+      function playTone(freq, type, startTime, duration, peakGain = 0.16) {
+        const audioCtx = getCtx();
+        if (!audioCtx || isMuted) return;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(peakGain, startTime + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      }
+
+      return {
+        isMuted() {
+          return isMuted;
+        },
+        toggleMute() {
+          isMuted = !isMuted;
+          if (!isMuted) {
+            this.playClick();
+          }
+          return isMuted;
+        },
+        // Âm thanh khi chọn ĐÚNG: Hợp âm trưởng sáng vui tươi (C5 -> E5 -> G5 -> C6)
+        playCorrect() {
+          const audioCtx = getCtx();
+          if (!audioCtx || isMuted) return;
+          const now = audioCtx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            playTone(freq, "triangle", now + idx * 0.075, 0.28, 0.18);
+            playTone(freq * 2, "sine", now + idx * 0.075, 0.22, 0.05);
+          });
+        },
+        // Âm thanh khi chọn SAI: Hai nốt trầm nhẹ nhàng (E3 -> C3), không gây chói tai
+        playWrong() {
+          const audioCtx = getCtx();
+          if (!audioCtx || isMuted) return;
+          const now = audioCtx.currentTime;
+          playTone(220.0, "sine", now, 0.18, 0.17);
+          playTone(164.81, "triangle", now + 0.13, 0.28, 0.16);
+        },
+        // Âm thanh lật thẻ Flashcard (tiếng lướt giấy nhẹ)
+        playFlip() {
+          const audioCtx = getCtx();
+          if (!audioCtx || isMuted) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        },
+        // Âm thanh bấm Tab / Nút nhẹ
+        playClick() {
+          const audioCtx = getCtx();
+          if (!audioCtx || isMuted) return;
+          const now = audioCtx.currentTime;
+          playTone(587.33, "sine", now, 0.065, 0.07);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. BỘ PHÁT GIỌNG ĐỌC TIẾNG ANH TỰ NHIÊN (NATURAL VOICE ENGINE)
+    // =========================================================================
+    const NaturalVoice = (() => {
+      let availableVoices = [];
+      let selectedVoice = null;
+      let speechSessionId = 0;
+
+      // Chấm điểm mức độ tự nhiên của các giọng đọc có sẵn trên trình duyệt
+      function scoreVoiceNaturalness(voice) {
+        const name = voice.name.toLowerCase();
+        const lang = voice.lang.toLowerCase();
+        if (!lang.startsWith("en")) return -100;
+
+        let score = 0;
+        // Ưu tiên cao nhất cho giọng Neural / Natural / Online của Edge, Chrome, Safari
+        if (name.includes("natural")) score += 60;
+        if (name.includes("online")) score += 25;
+        if (name.includes("neural")) score += 45;
+        if (name.includes("google us english")) score += 50;
+        if (name.includes("google uk english female")) score += 48;
+        if (name.includes("google uk english male")) score += 45;
+        if (name.includes("aria") || name.includes("jenny") || name.includes("guy") || name.includes("sonia")) score += 55;
+        if (name.includes("samantha") || name.includes("ava") || name.includes("allison") || name.includes("daniel")) score += 42;
+        if (lang === "en-us" || lang === "en-gb") score += 10;
+        if (name.includes("espeak") || name.includes("robot")) score -= 40;
+        return score;
+      }
+
+      function populateVoiceSelect() {
+        if (!("speechSynthesis" in window)) return;
+        const rawVoices = window.speechSynthesis.getVoices();
+        const englishVoices = rawVoices
+          .filter((v) => v.lang && v.lang.toLowerCase().startsWith("en"))
+          .sort((a, b) => scoreVoiceNaturalness(b) - scoreVoiceNaturalness(a));
+
+        if (englishVoices.length === 0) return;
+        availableVoices = englishVoices;
+
+        const selectEl = document.getElementById("voiceSelect");
+        const previousURI = selectedVoice ? selectedVoice.voiceURI : "";
+
+        selectEl.innerHTML = englishVoices
+          .slice(0, 12)
+          .map((v, idx) => {
+            const cleanName = v.name
+              .replace(/Microsoft |Google |Online \(Natural\) - |English \(United States\)|English \(United Kingdom\)/gi, "")
+              .trim();
+            const badge = idx === 0 ? "★ " : "";
+            return `<option value="${v.voiceURI}">${badge}${cleanName || v.name} (${v.lang})</option>`;
+          })
+          .join("");
+
+        const matched = englishVoices.find((v) => v.voiceURI === previousURI);
+        selectedVoice = matched || englishVoices[0];
+        selectEl.value = selectedVoice.voiceURI;
+      }
+
+      if ("speechSynthesis" in window) {
+        populateVoiceSelect();
+        window.speechSynthesis.onvoiceschanged = populateVoiceSelect;
+      }
+
+      document.getElementById("voiceSelect").addEventListener("change", (e) => {
+        const chosen = availableVoices.find((v) => v.voiceURI === e.target.value);
+        if (chosen) {
+          selectedVoice = chosen;
+          SoundFX.playClick();
+        }
+      });
+
+      function stop() {
+        speechSessionId++;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      // Tách đoạn văn thành các câu tự nhiên để ngắt nghỉ nhịp nhàng, không bị đọc đều đều như máy
+      function speakPassage(text, rate = 0.96, onDone = null) {
+        if (!("speechSynthesis" in window)) return;
+        stop();
+        const currentSession = ++speechSessionId;
+
+        const chunks = text
+          .match(/[^.!?]+[.!?]+|[^.!?]+$/g)
+          ?.map((s) => s.trim())
+          .filter(Boolean) || [text];
+
+        let idx = 0;
+
+        function speakNextChunk() {
+          if (currentSession !== speechSessionId) return;
+          if (idx >= chunks.length) {
+            if (onDone) onDone();
+            return;
+          }
+
+          const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+          if (selectedVoice) {
+            utterance.voice = selectedVoice;
+            utterance.lang = selectedVoice.lang;
+          } else {
+            utterance.lang = "en-US";
+          }
+
+          utterance.rate = rate;
+          utterance.pitch = 1.03;
+
+          utterance.onend = () => {
+            if (currentSession !== speechSessionId) return;
+            idx++;
+            // Tạo khoảng nghỉ tự nhiên 220ms giữa các câu
+            setTimeout(speakNextChunk, 220);
+          };
+
+          utterance.onerror = () => {
+            if (currentSession !== speechSessionId) return;
+            if (onDone) onDone();
+          };
+
+          window.speechSynthesis.speak(utterance);
+        }
+
+        speakNextChunk();
+      }
+
+      return {
+        speak(text, rate = 0.96, onDone = null) {
+          speakPassage(text, rate, onDone);
+        },
+        stop
+      };
+    })();
+
+    // =========================================================================
+    // 3. DỮ LIỆU 20 TỪ VỰNG (10 CÔNG NGHỆ + 10 MÔI TRƯỜNG)
+    // =========================================================================
+    const VOCAB_LIST = [
+      {
+        id: 1,
+        topic: "tech",
+        word: "artificial intelligence",
+        ipa: "/ˌɑː.tɪˈfɪʃ.əl ɪnˈtel.ɪ.dʒəns/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "trí tuệ nhân tạo",
+        exEn: "Artificial intelligence helps doctors detect diseases much earlier.",
+        exVi: "Trí tuệ nhân tạo giúp các bác sĩ phát hiện bệnh sớm hơn nhiều."
+      },
+      {
+        id: 2,
+        topic: "tech",
+        word: "algorithm",
+        ipa: "/ˈæl.ɡə.rɪ.ðəm/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "thuật toán",
+        exEn: "Social media platforms use an algorithm to recommend videos you might like.",
+        exVi: "Các nền tảng mạng xã hội dùng thuật toán để gợi ý những video bạn có thể thích."
+      },
+      {
+        id: 3,
+        topic: "tech",
+        word: "automation",
+        ipa: "/ˌɔː.təˈmeɪ.ʃən/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "sự tự động hóa",
+        exEn: "Automation in modern factories increases production speed and reduces errors.",
+        exVi: "Sự tự động hóa trong các nhà máy hiện đại làm tăng tốc độ sản xuất và giảm sai sót."
+      },
+      {
+        id: 4,
+        topic: "tech",
+        word: "cybersecurity",
+        ipa: "/ˌsaɪ.bə.sɪˈkjʊə.rə.ti/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "an ninh mạng",
+        exEn: "Banks invest heavily in cybersecurity to protect customer accounts from hackers.",
+        exVi: "Các ngân hàng đầu tư mạnh vào an ninh mạng để bảo vệ tài khoản khách hàng khỏi tin tặc."
+      },
+      {
+        id: 5,
+        topic: "tech",
+        word: "innovation",
+        ipa: "/ˌɪn.əˈveɪ.ʃən/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "sự đổi mới, sáng tạo",
+        exEn: "Continuous innovation is essential for technology companies to stay competitive.",
+        exVi: "Sự đổi mới liên tục là điều thiết yếu để các công ty công nghệ duy trì tính cạnh tranh."
+      },
+      {
+        id: 6,
+        topic: "tech",
+        word: "wearable",
+        ipa: "/ˈweə.rə.bəl/",
+        pos: "adj. / n.",
+        posFull: "adj. / n. (tính từ / danh từ)",
+        meaning: "thiết bị đeo thông minh (có thể đeo được)",
+        exEn: "Smartwatches are popular wearable devices that track your daily steps and heart rate.",
+        exVi: "Đồng hồ thông minh là những thiết bị đeo phổ biến giúp theo dõi bước chân và nhịp tim hằng ngày."
+      },
+      {
+        id: 7,
+        topic: "tech",
+        word: "virtual reality",
+        ipa: "/ˌvɜː.tʃu.əl riˈæl.ə.ti/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "thực tế ảo",
+        exEn: "Students can explore ancient historical sites through virtual reality headsets.",
+        exVi: "Học sinh có thể khám phá các di tích lịch sử cổ đại thông qua kính thực tế ảo."
+      },
+      {
+        id: 8,
+        topic: "tech",
+        word: "data privacy",
+        ipa: "/ˈdeɪ.tə ˈprɪv.ə.si/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "quyền riêng tư dữ liệu",
+        exEn: "Users should read app permissions carefully to protect their data privacy.",
+        exVi: "Người dùng nên đọc kỹ quyền truy cập của ứng dụng để bảo vệ quyền riêng tư dữ liệu của mình."
+      },
+      {
+        id: 9,
+        topic: "tech",
+        word: "cloud computing",
+        ipa: "/ˈklaʊd kəmˌpjuː.tɪŋ/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "điện toán đám mây",
+        exEn: "Cloud computing allows team members to edit the same document from anywhere.",
+        exVi: "Điện toán đám mây cho phép các thành viên trong nhóm chỉnh sửa cùng một tài liệu từ bất cứ đâu."
+      },
+      {
+        id: 10,
+        topic: "tech",
+        word: "digital footprint",
+        ipa: "/ˌdɪdʒ.ɪ.təl ˈfʊt.prɪnt/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "dấu chân kỹ thuật số (dấu vết hoạt động trực tuyến)",
+        exEn: "Every photo or comment you post online adds to your permanent digital footprint.",
+        exVi: "Mỗi bức ảnh hoặc bình luận bạn đăng trực tuyến đều tạo thêm dấu chân kỹ thuật số lâu dài của bạn."
+      },
+      {
+        id: 11,
+        topic: "env",
+        word: "renewable energy",
+        ipa: "/rɪˌnjuː.ə.bəl ˈen.ə.dʒi/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "năng lượng tái tạo",
+        exEn: "Solar and wind power are clean sources of renewable energy.",
+        exVi: "Năng lượng mặt trời và năng lượng gió là những nguồn năng lượng tái tạo sạch."
+      },
+      {
+        id: 12,
+        topic: "env",
+        word: "carbon footprint",
+        ipa: "/ˌkɑː.bən ˈfʊt.prɪnt/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "lượng khí thải carbon (dấu chân carbon)",
+        exEn: "Riding a bicycle to school is an easy way to reduce your carbon footprint.",
+        exVi: "Đạp xe đến trường là một cách đơn giản để giảm lượng khí thải carbon của bạn."
+      },
+      {
+        id: 13,
+        topic: "env",
+        word: "deforestation",
+        ipa: "/diːˌfɒr.ɪˈsteɪ.ʃən/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "nạn phá rừng",
+        exEn: "Deforestation destroys the natural habitats of thousands of wild animals.",
+        exVi: "Nạn phá rừng phá hủy môi trường sống tự nhiên của hàng nghìn loài động vật hoang dã."
+      },
+      {
+        id: 14,
+        topic: "env",
+        word: "biodiversity",
+        ipa: "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "đa dạng sinh học",
+        exEn: "National parks play a vital role in protecting local biodiversity.",
+        exVi: "Các vườn quốc gia đóng vai trò thiết yếu trong việc bảo vệ đa dạng sinh học địa phương."
+      },
+      {
+        id: 15,
+        topic: "env",
+        word: "sustainability",
+        ipa: "/səˌsteɪ.nəˈbɪl.ə.ti/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "sự bền vững",
+        exEn: "Many brands now focus on sustainability by using eco-friendly packaging.",
+        exVi: "Nhiều thương hiệu hiện tập trung vào sự bền vững bằng cách sử dụng bao bì thân thiện với môi trường."
+      },
+      {
+        id: 16,
+        topic: "env",
+        word: "global warming",
+        ipa: "/ˌɡləʊ.bəl ˈwɔː.mɪŋ/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "sự nóng lên toàn cầu",
+        exEn: "Global warming is causing ice caps to melt and sea levels to rise.",
+        exVi: "Sự nóng lên toàn cầu đang khiến các chỏm băng tan chảy và mực nước biển dâng cao."
+      },
+      {
+        id: 17,
+        topic: "env",
+        word: "biodegradable",
+        ipa: "/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/",
+        pos: "adj.",
+        posFull: "adj. (tính từ)",
+        meaning: "có thể phân hủy sinh học",
+        exEn: "Customers are encouraged to choose biodegradable bags instead of single-use plastic.",
+        exVi: "Khách hàng được khuyến khích chọn túi phân hủy sinh học thay cho nhựa dùng một lần."
+      },
+      {
+        id: 18,
+        topic: "env",
+        word: "conservation",
+        ipa: "/ˌkɒn.səˈveɪ.ʃən/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "sự bảo tồn, gìn giữ",
+        exEn: "Water conservation is everyone's responsibility, especially during dry seasons.",
+        exVi: "Bảo tồn nguồn nước là trách nhiệm của mỗi người, đặc biệt là trong mùa khô."
+      },
+      {
+        id: 19,
+        topic: "env",
+        word: "greenhouse gas",
+        ipa: "/ˌɡriːn.haʊs ˈɡæs/",
+        pos: "n.",
+        posFull: "n. (cụm danh từ)",
+        meaning: "khí nhà kính",
+        exEn: "Planting more trees helps absorb carbon dioxide, a major greenhouse gas.",
+        exVi: "Trồng thêm cây xanh giúp hấp thụ khí carbon dioxide, một loại khí nhà kính chủ yếu."
+      },
+      {
+        id: 20,
+        topic: "env",
+        word: "recycling",
+        ipa: "/ˌriːˈsaɪ.klɪŋ/",
+        pos: "n.",
+        posFull: "n. (danh từ)",
+        meaning: "sự tái chế",
+        exEn: "Sorting paper, glass, and metal at home makes community recycling much easier.",
+        exVi: "Phân loại giấy, thủy tinh và kim loại tại nhà giúp việc tái chế của cộng đồng dễ dàng hơn nhiều."
+      }
+    ];
+
+    // =========================================================================
+    // 4. DỮ LIỆU LUYỆN NGHE & TRẮC NGHIỆM (4 BÀI NGHE - 8 CÂU HỎI)
+    // =========================================================================
+    const LISTENING_EXERCISES = [
+      {
+        id: "listen_1",
+        badge: "Bài nghe 01 • Công nghệ trong học tập",
+        title: "A Smart Classroom Experience",
+        speechText: "Hi Mia! Have you tried the new virtual reality headsets in our science lab? Yes, Leo! They are an amazing innovation. Instead of just reading textbooks, we can explore inside a human heart in 3D. Also, our teacher uses cloud computing to share all lesson notes online so we can review them anytime.",
+        transcriptHtml: `<strong>Leo:</strong> Hi Mia! Have you tried the new <mark>virtual reality</mark> headsets in our science lab?<br><strong>Mia:</strong> Yes, Leo! They are an amazing <mark>innovation</mark>. Instead of just reading textbooks, we can explore inside a human heart in 3D. Also, our teacher uses <mark>cloud computing</mark> to share all lesson notes online so we can review them anytime.`,
+        translationVi: "Leo: Chào Mia! Cậu đã thử kính thực tế ảo mới ở phòng thí nghiệm khoa học chưa? — Mia: Rồi Leo ơi! Đó là một sự đổi mới tuyệt vời. Thay vì chỉ đọc sách giáo khoa, chúng ta có thể khám phá bên trong trái tim người dưới dạng 3D. Ngoài ra, giáo viên của chúng ta còn dùng điện toán đám mây để chia sẻ toàn bộ ghi chú bài học trực tuyến giúp chúng ta ôn tập bất cứ lúc nào.",
+        questions: [
+          {
+            qid: "lq1",
+            question: "1. What can students do with the new virtual reality headsets?",
+            options: [
+              "Print science textbooks faster",
+              "Explore inside a human heart in 3D",
+              "Repair broken computers in the lab",
+              "Watch movies during lunch break"
+            ],
+            correct: 1,
+            explanation: "Trong bài nghe, Mia nói: 'we can explore inside a human heart in 3D' (chúng ta có thể khám phá bên trong trái tim người dưới dạng 3D) nhờ kính thực tế ảo (virtual reality headsets)."
+          },
+          {
+            qid: "lq2",
+            question: "2. How does the teacher share lesson notes with students?",
+            options: [
+              "By sending printed letters",
+              "Through cloud computing online",
+              "By writing on the blackboard only",
+              "Through wearable smartwatches"
+            ],
+            correct: 1,
+            explanation: "Mia đề cập: 'our teacher uses cloud computing to share all lesson notes online' (giáo viên dùng điện toán đám mây để chia sẻ ghi chú bài học trực tuyến)."
+          }
+        ]
+      },
+      {
+        id: "listen_2",
+        badge: "Bài nghe 02 • Bảo vệ môi trường",
+        title: "Our School Green Week",
+        speechText: "Welcome to our school Green Week! This year, our main goal is reducing our carbon footprint. First, we are setting up recycling bins for paper and plastic bottles in every hallway. Second, the school canteen will only use biodegradable cups. Finally, installing solar panels on the roof will provide clean renewable energy for our classrooms.",
+        transcriptHtml: `Welcome to our school Green Week! This year, our main goal is reducing our <mark>carbon footprint</mark>. First, we are setting up <mark>recycling</mark> bins for paper and plastic bottles in every hallway. Second, the school canteen will only use <mark>biodegradable</mark> cups. Finally, installing solar panels on the roof will provide clean <mark>renewable energy</mark> for our classrooms.`,
+        translationVi: "Chào mừng đến với Tuần lễ Xanh của trường chúng ta! Năm nay, mục tiêu chính của chúng ta là giảm lượng khí thải carbon. Đầu tiên, chúng ta đặt các thùng tái chế giấy và chai nhựa ở mọi hành lang. Thứ hai, căn-tin trường sẽ chỉ dùng cốc có thể phân hủy sinh học. Cuối cùng, việc lắp đặt pin mặt trời trên mái nhà sẽ cung cấp năng lượng tái tạo sạch cho các lớp học.",
+        questions: [
+          {
+            qid: "lq3",
+            question: "3. What kind of cups will the school canteen use during Green Week?",
+            options: [
+              "Single-use plastic cups",
+              "Heavy glass cups",
+              "Biodegradable cups",
+              "Imported metal cups"
+            ],
+            correct: 2,
+            explanation: "Người nói cho biết: 'the school canteen will only use biodegradable cups' (căn-tin trường sẽ chỉ sử dụng cốc có thể phân hủy sinh học)."
+          },
+          {
+            qid: "lq4",
+            question: "4. How will the school get renewable energy for classrooms?",
+            options: [
+              "By installing solar panels on the roof",
+              "By burning wood behind the school",
+              "By turning off all lights every morning",
+              "By buying electricity from coal plants"
+            ],
+            correct: 0,
+            explanation: "Câu cuối bài nghe nêu rõ: 'installing solar panels on the roof will provide clean renewable energy' (lắp đặt các tấm pin mặt trời trên mái nhà sẽ cung cấp năng lượng tái tạo sạch)."
+          }
+        ]
+      },
+      {
+        id: "listen_3",
+        badge: "Bài nghe 03 • An toàn trực tuyến",
+        title: "Staying Safe Online",
+        speechText: "When teenagers spend hours on social media, they often forget about data privacy. Every post and photo creates a digital footprint that stays online for years. Therefore, strong cybersecurity habits are necessary. Never share your home address publicly, and remember that an algorithm often tracks what you click on.",
+        transcriptHtml: `When teenagers spend hours on social media, they often forget about <mark>data privacy</mark>. Every post and photo creates a <mark>digital footprint</mark> that stays online for years. Therefore, strong <mark>cybersecurity</mark> habits are necessary. Never share your home address publicly, and remember that an <mark>algorithm</mark> often tracks what you click on.`,
+        translationVi: "Khi thanh thiếu niên dành hàng giờ trên mạng xã hội, họ thường quên mất quyền riêng tư dữ liệu. Mỗi bài đăng và bức ảnh đều tạo ra một dấu chân kỹ thuật số tồn tại trên mạng nhiều năm. Vì vậy, những thói quen an ninh mạng vững chắc là rất cần thiết. Đừng bao giờ chia sẻ địa chỉ nhà công khai, và hãy nhớ rằng một thuật toán thường xuyên theo dõi những gì bạn nhấp vào.",
+        questions: [
+          {
+            qid: "lq5",
+            question: "5. What does every online post and photo create?",
+            options: [
+              "A renewable energy source",
+              "A permanent digital footprint",
+              "A free wearable device",
+              "A new cybersecurity password"
+            ],
+            correct: 1,
+            explanation: "Bài nghe nhắc đến: 'Every post and photo creates a digital footprint that stays online for years' (Mỗi bài đăng và bức ảnh tạo ra một dấu chân kỹ thuật số tồn tại nhiều năm)."
+          },
+          {
+            qid: "lq6",
+            question: "6. What advice is given to protect data privacy?",
+            options: [
+              "Post your daily schedule online",
+              "Click on every advertisement you see",
+              "Never share your home address publicly",
+              "Turn off all cybersecurity settings"
+            ],
+            correct: 2,
+            explanation: "Lời khuyên trong bài là: 'Never share your home address publicly' (Đừng bao giờ chia sẻ công khai địa chỉ nhà của bạn)."
+          }
+        ]
+      },
+      {
+        id: "listen_4",
+        badge: "Bài nghe 04 • Bảo tồn thiên nhiên",
+        title: "Protecting Forest Ecosystems",
+        speechText: "Scientists warn that rapid deforestation is a serious threat to global biodiversity. When large forests are cut down, more greenhouse gas remains in the atmosphere, which speeds up global warming. Through wildlife conservation programs, local communities are working together to plant native trees and promote long-term sustainability.",
+        transcriptHtml: `Scientists warn that rapid <mark>deforestation</mark> is a serious threat to global <mark>biodiversity</mark>. When large forests are cut down, more <mark>greenhouse gas</mark> remains in the atmosphere, which speeds up <mark>global warming</mark>. Through wildlife <mark>conservation</mark> programs, local communities are working together to plant native trees and promote long-term <mark>sustainability</mark>.`,
+        translationVi: "Các nhà khoa học cảnh báo rằng nạn phá rừng nhanh chóng là mối đe dọa nghiêm trọng đối với đa dạng sinh học toàn cầu. Khi những cánh rừng lớn bị chặt hạ, nhiều khí nhà kính hơn sẽ tồn đọng trong bầu khí quyển, làm tăng tốc độ nóng lên toàn cầu. Thông qua các chương trình bảo tồn động vật hoang dã, cộng đồng địa phương đang chung tay trồng cây bản địa và thúc đẩy sự bền vững lâu dài.",
+        questions: [
+          {
+            qid: "lq7",
+            question: "7. What happens when large forests are cut down?",
+            options: [
+              "Biodiversity increases rapidly",
+              "More greenhouse gas stays in the atmosphere",
+              "Global warming stops completely",
+              "Native trees grow twice as fast"
+            ],
+            correct: 1,
+            explanation: "Bài nghe giải thích: 'When large forests are cut down, more greenhouse gas remains in the atmosphere, which speeds up global warming' (Khi rừng lớn bị chặt hạ, nhiều khí nhà kính ở lại bầu khí quyển hơn, thúc đẩy sự nóng lên toàn cầu)."
+          },
+          {
+            qid: "lq8",
+            question: "8. How are local communities helping through conservation programs?",
+            options: [
+              "By building new factories in forests",
+              "By planting native trees together",
+              "By exporting rare wild animals",
+              "By cutting down old trees for paper"
+            ],
+            correct: 1,
+            explanation: "Câu cuối cho biết: 'local communities are working together to plant native trees and promote long-term sustainability' (cộng đồng địa phương cùng nhau trồng cây bản địa)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 5. DỮ LIỆU LUYỆN ĐẶT CÂU / DỊCH VIỆT - ANH (8 CÂU)
+    // =========================================================================
+    const WRITING_TASKS = [
+      {
+        wid: "w1",
+        keyword: "artificial intelligence",
+        viPrompt: "Trí tuệ nhân tạo đang giúp học sinh học ngoại ngữ hiệu quả hơn.",
+        sampleEn: "Artificial intelligence is helping students learn foreign languages more effectively.",
+        note: "Dùng thì Hiện tại tiếp diễn (is helping) diễn tả xu hướng đang diễn ra; cấu trúc help + O + V0."
+      },
+      {
+        wid: "w2",
+        keyword: "renewable energy",
+        viPrompt: "Nhiều quốc gia đang đầu tư vào năng lượng tái tạo để bảo vệ môi trường.",
+        sampleEn: "Many countries are investing in renewable energy to protect the environment.",
+        note: "Cụm từ 'invest in + N' (đầu tư vào cái gì) + 'to V0' (để làm gì)."
+      },
+      {
+        wid: "w3",
+        keyword: "cybersecurity",
+        viPrompt: "An ninh mạng rất quan trọng đối với các ngân hàng và công ty trực tuyến.",
+        sampleEn: "Cybersecurity is very important for banks and online companies.",
+        note: "Cấu trúc tính từ đơn giản: S + is + important + for + đối tượng."
+      },
+      {
+        wid: "w4",
+        keyword: "carbon footprint",
+        viPrompt: "Chúng ta có thể giảm lượng khí thải carbon bằng cách sử dụng phương tiện công cộng.",
+        sampleEn: "We can reduce our carbon footprint by using public transport.",
+        note: "Cấu trúc chỉ cách thức: 'by + V-ing' (bằng cách làm gì)."
+      },
+      {
+        wid: "w5",
+        keyword: "data privacy",
+        viPrompt: "Mọi người nên cẩn thận để bảo vệ quyền riêng tư dữ liệu của họ trên mạng xã hội.",
+        sampleEn: "People should be careful to protect their data privacy on social media.",
+        note: "Động từ khuyết thiếu 'should + be + adj' (nên cẩn thận) + 'on social media' (trên mạng xã hội)."
+      },
+      {
+        wid: "w6",
+        keyword: "biodegradable",
+        viPrompt: "Các siêu thị nên sử dụng túi có thể phân hủy sinh học thay vì túi ni-lông.",
+        sampleEn: "Supermarkets should use biodegradable bags instead of plastic bags.",
+        note: "Cấu trúc 'instead of + N' mang nghĩa 'thay vì cái gì'."
+      },
+      {
+        wid: "w7",
+        keyword: "wearable",
+        viPrompt: "Các thiết bị đeo thông minh giúp mọi người theo dõi sức khỏe mỗi ngày.",
+        sampleEn: "Wearable devices help people track their health every day.",
+        note: "'Wearable' đóng vai trò tính từ đứng trước danh từ 'devices' (thiết bị đeo được)."
+      },
+      {
+        wid: "w8",
+        keyword: "deforestation",
+        viPrompt: "Nạn phá rừng gây ra những vấn đề nghiêm trọng cho động vật hoang dã.",
+        sampleEn: "Deforestation causes serious problems for wild animals.",
+        note: "Động từ 'cause + N + for + đối tượng' (gây ra điều gì cho ai/cái gì)."
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & SỰ KIỆN
+    // =========================================================================
+    let currentTab = "flashcard";
+    let fcFilter = "all";
+    let fcDeck = [...VOCAB_LIST];
+    let fcIndex = 0;
+    let isFlipped = false;
+
+    const masteredIds = new Set();
+    const reviewIds = new Set();
+    const quizAnswers = {};
+
+    // Topbar controls
+    document.getElementById("testVoiceBtn").addEventListener("click", () => {
+      NaturalVoice.speak("Hello! Welcome to EcoTech Vocabulary Lab. Let's learn English together.", 0.96);
+    });
+
+    const sfxToggleBtn = document.getElementById("sfxToggleBtn");
+    sfxToggleBtn.addEventListener("click", () => {
+      const muted = SoundFX.toggleMute();
+      sfxToggleBtn.classList.toggle("muted", muted);
+      sfxToggleBtn.textContent = muted ? "🔕 Âm thanh: Tắt" : "🔔 Âm thanh: Bật";
+    });
+
+    // Chuyển đổi giữa 4 Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        NaturalVoice.stop();
+        SoundFX.playClick();
+        const target = btn.dataset.tab;
+        currentTab = target;
+
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+        document.getElementById(`tab-${target}`).classList.add("active");
+      });
+    });
+
+    // =========================================================================
+    // LOGIC TAB 1: FLASHCARD
+    // =========================================================================
+    const flashcardInner = document.getElementById("flashcardInner");
+    const fcCounter = document.getElementById("fcCounter");
+    const fcFrontTopic = document.getElementById("fcFrontTopic");
+    const fcBackTopic = document.getElementById("fcBackTopic");
+    const fcFrontStatus = document.getElementById("fcFrontStatus");
+    const fcBackStatus = document.getElementById("fcBackStatus");
+    const fcViText = document.getElementById("fcViText");
+    const fcPosText = document.getElementById("fcPosText");
+    const fcEnText = document.getElementById("fcEnText");
+    const fcIpaText = document.getElementById("fcIpaText");
+    const fcExEn = document.getElementById("fcExEn");
+    const fcExVi = document.getElementById("fcExVi");
+    const fcMarkMasteredBtn = document.getElementById("fcMarkMasteredBtn");
+    const fcMarkReviewBtn = document.getElementById("fcMarkReviewBtn");
+
+    function updateHeaderStats() {
+      document.getElementById("masteredCount").textContent = masteredIds.size;
+      let correctCount = 0;
+      LISTENING_EXERCISES.forEach((ex) => {
+        ex.questions.forEach((q) => {
+          if (quizAnswers[q.qid] === q.correct) correctCount++;
+        });
+      });
+      document.getElementById("quizScoreCount").textContent = correctCount;
+    }
+
+    function applyFcFilter(filterType) {
+      fcFilter = filterType;
+      if (filterType === "all") {
+        fcDeck = [...VOCAB_LIST];
+      } else if (filterType === "tech" || filterType === "env") {
+        fcDeck = VOCAB_LIST.filter((v) => v.topic === filterType);
+      } else if (filterType === "review") {
+        const filtered = VOCAB_LIST.filter((v) => reviewIds.has(v.id));
+        fcDeck = filtered.length > 0 ? filtered : [...VOCAB_LIST];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      flashcardInner.classList.remove("is-flipped");
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      if (fcDeck.length === 0) return;
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+      const item = fcDeck[fcIndex];
+      fcCounter.textContent = `Thẻ ${fcIndex + 1} / ${fcDeck.length}`;
+
+      const topicLabel = item.topic === "tech" ? "💻 Công nghệ" : "🌿 Môi trường";
+      const topicClass = `topic-tag ${item.topic}`;
+      fcFrontTopic.textContent = topicLabel;
+      fcFrontTopic.className = topicClass;
+      fcBackTopic.textContent = topicLabel;
+      fcBackTopic.className = topicClass;
+
+      const isMastered = masteredIds.has(item.id);
+      const isReview = reviewIds.has(item.id);
+      let statusLabel = "Đang học";
+      let statusClass = "status-pill learning";
+      if (isMastered) {
+        statusLabel = "✅ Đã thuộc";
+        statusClass = "status-pill mastered";
+      } else if (isReview) {
+        statusLabel = "📌 Cần ôn lại";
+        statusClass = "status-pill learning";
+      }
+
+      fcFrontStatus.textContent = statusLabel;
+      fcFrontStatus.className = statusClass;
+      fcBackStatus.textContent = statusLabel;
+      fcBackStatus.className = statusClass;
+
+      fcMarkMasteredBtn.classList.toggle("active", isMastered);
+      fcMarkReviewBtn.classList.toggle("active", isReview);
+
+      fcViText.textContent = item.meaning;
+      fcPosText.textContent = item.posFull;
+      fcEnText.textContent = item.word;
+      fcIpaText.textContent = item.ipa;
+      fcExEn.textContent = item.exEn;
+      fcExVi.textContent = item.exVi;
+    }
+
+    function flipFlashcard() {
+      isFlipped = !isFlipped;
+      flashcardInner.classList.toggle("is-flipped", isFlipped);
+      SoundFX.playFlip();
+      if (isFlipped && fcDeck[fcIndex]) {
+        NaturalVoice.speak(fcDeck[fcIndex].word, 0.95);
+      }
+    }
+
+    flashcardInner.addEventListener("click", (e) => {
+      if (e.target.closest(".btn-voice")) return;
+      flipFlashcard();
+    });
+
+    document.getElementById("fcFlipBtn").addEventListener("click", flipFlashcard);
+
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      SoundFX.playClick();
+      isFlipped = false;
+      flashcardInner.classList.remove("is-flipped");
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      SoundFX.playClick();
+      isFlipped = false;
+      flashcardInner.classList.remove("is-flipped");
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      SoundFX.playFlip();
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      isFlipped = false;
+      flashcardInner.classList.remove("is-flipped");
+      renderFlashcard();
+    });
+
+    document.getElementById("fcSpeakNormal").addEventListener("click", (e) => {
+      e.stopPropagation();
+      NaturalVoice.speak(fcDeck[fcIndex].word, 0.96);
+    });
+
+    document.getElementById("fcSpeakSlow").addEventListener("click", (e) => {
+      e.stopPropagation();
+      NaturalVoice.speak(fcDeck[fcIndex].word, 0.74);
+    });
+
+    fcMarkMasteredBtn.addEventListener("click", () => {
+      const id = fcDeck[fcIndex].id;
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+        SoundFX.playClick();
+      } else {
+        masteredIds.add(id);
+        reviewIds.delete(id);
+        SoundFX.playCorrect();
+      }
+      updateHeaderStats();
+      renderFlashcard();
+    });
+
+    fcMarkReviewBtn.addEventListener("click", () => {
+      const id = fcDeck[fcIndex].id;
+      SoundFX.playClick();
+      if (reviewIds.has(id)) {
+        reviewIds.delete(id);
+      } else {
+        reviewIds.add(id);
+        masteredIds.delete(id);
+      }
+      updateHeaderStats();
+      renderFlashcard();
+    });
+
+    document.getElementById("fcFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      SoundFX.playClick();
+      document.querySelectorAll("#fcFilterGroup .chip-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyFcFilter(btn.dataset.fcFilter);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "flashcard") return;
+      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("fcNextBtn").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("fcPrevBtn").click();
+      }
+    });
+
+    // =========================================================================
+    // LOGIC TAB 2: BẢNG TỪ VỰNG
+    // =========================================================================
+    let tableFilter = "all";
+    let tableQuery = "";
+
+    function renderVocabTable() {
+      const tbody = document.getElementById("vocabTableBody");
+      const q = tableQuery.trim().toLowerCase();
+
+      const rows = VOCAB_LIST.filter((item) => {
+        const matchTopic = tableFilter === "all" || item.topic === tableFilter;
+        const matchText =
+          !q ||
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q);
+        return matchTopic && matchText;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:24px;">Không tìm thấy từ vựng phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((v) => `
+        <tr>
+          <td>
+            <div class="td-word-cell">
+              <button type="button" class="mini-speaker" data-speak-word="${v.word}" title="Nghe phát âm">🔊</button>
+              <div>
+                <div class="word-main-text">${v.word}</div>
+                <span style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">
+                  ${v.topic === "tech" ? "💻 Công nghệ" : "🌿 Môi trường"}
+                </span>
+              </div>
+            </div>
+          </td>
+          <td class="ipa-cell">${v.ipa}</td>
+          <td class="pos-cell">${v.pos}</td>
+          <td class="meaning-cell">${v.meaning}</td>
+          <td class="example-cell">
+            <div class="en">${v.exEn}</div>
+            <div class="vi">${v.exVi}</div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("vocabTableBody").addEventListener("click", (e) => {
+      const btn = e.target.closest(".mini-speaker");
+      if (btn) {
+        NaturalVoice.speak(btn.dataset.speakWord, 0.95);
+      }
+    });
+
+    document.getElementById("tableSearchInput").addEventListener("input", (e) => {
+      tableQuery = e.target.value;
+      renderVocabTable();
+    });
+
+    document.getElementById("tableFilterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      SoundFX.playClick();
+      document.querySelectorAll("#tableFilterGroup .chip-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      tableFilter = btn.dataset.tblFilter;
+      renderVocabTable();
+    });
+
+    // =========================================================================
+    // LOGIC TAB 3: LUYỆN NGHE & TRẮC NGHIỆM (CÓ HIỆU ỨNG ÂM THANH ĐÚNG/SAI)
+    // =========================================================================
+    function renderListeningSection() {
+      const container = document.getElementById("listeningContainer");
+
+      container.innerHTML = LISTENING_EXERCISES.map((ex) => {
+        const questionsHtml = ex.questions.map((q) => {
+          const optsHtml = q.options.map((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            return `
+              <button type="button" class="quiz-opt-btn" data-qid="${q.qid}" data-idx="${idx}">
+                <span class="opt-key">${letter}</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="quiz-item">
+              <div>
+                <div class="quiz-q-text">${q.question}</div>
+                <div class="quiz-options" id="qopts-${q.qid}">
+                  ${optsHtml}
+                </div>
+              </div>
+              <div class="quiz-feedback" id="qfb-${q.qid}"></div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="listen-card">
+            <div class="listen-header">
+              <div>
+                <span class="topic-tag env" style="margin-bottom:6px;">${ex.badge}</span>
+                <h2 class="listen-title">${ex.title}</h2>
+              </div>
+              <button type="button" class="chip-btn" data-toggle-transcript="${ex.id}">
+                👁️ Hiện Transcript
+              </button>
+            </div>
+
+            <div class="audio-player-bar">
+              <button type="button" class="btn-audio-ctrl play" data-play-id="${ex.id}" data-rate="0.96">
+                ▶️ Nghe tự nhiên (1.0x)
+              </button>
+              <button type="button" class="btn-audio-ctrl" data-play-id="${ex.id}" data-rate="0.78">
+                🐢 Nghe chậm (0.78x)
+              </button>
+              <button type="button" class="btn-audio-ctrl" data-stop-audio="true">
+                ⏹️ Dừng
+              </button>
+              <span class="audio-status-indicator" id="status-${ex.id}"></span>
+            </div>
+
+            <div class="transcript-box" id="transcript-${ex.id}">
+              <div class="en-script">${ex.transcriptHtml}</div>
+              <div class="vi-script"><strong>Dịch nghĩa:</strong> ${ex.translationVi}</div>
+            </div>
+
+            <div class="quiz-grid">
+              ${questionsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function findListeningQuestion(qid) {
+      for (const ex of LISTENING_EXERCISES) {
+        for (const q of ex.questions) {
+          if (q.qid === qid) return q;
+        }
+      }
+      return null;
+    }
+
+    document.getElementById("listeningContainer").addEventListener("click", (e) => {
+      const playBtn = e.target.closest("[data-play-id]");
+      if (playBtn) {
+        const exId = playBtn.dataset.playId;
+        const rate = parseFloat(playBtn.dataset.rate);
+        const ex = LISTENING_EXERCISES.find((item) => item.id === exId);
+        if (!ex) return;
+
+        document.querySelectorAll(".audio-status-indicator").forEach((el) => (el.textContent = ""));
+        const statusEl = document.getElementById(`status-${exId}`);
+        statusEl.textContent = rate < 0.9 ? "🔊 Đang đọc chậm..." : "🔊 Đang đọc...";
+
+        NaturalVoice.speak(ex.speechText, rate, () => {
+          statusEl.textContent = "";
+        });
+        return;
+      }
+
+      if (e.target.closest("[data-stop-audio]")) {
+        NaturalVoice.stop();
+        document.querySelectorAll(".audio-status-indicator").forEach((el) => (el.textContent = ""));
+        return;
+      }
+
+      const transBtn = e.target.closest("[data-toggle-transcript]");
+      if (transBtn) {
+        SoundFX.playClick();
+        const exId = transBtn.dataset.toggleTranscript;
+        const box = document.getElementById(`transcript-${exId}`);
+        const isOpen = box.classList.toggle("open");
+        transBtn.textContent = isOpen ? "🙈 Ẩn Transcript" : "👁️ Hiện Transcript";
+        return;
+      }
+
+      // Chọn đáp án trắc nghiệm -> phát hiệu ứng âm thanh Đúng/Sai
+      const optBtn = e.target.closest(".quiz-opt-btn");
+      if (optBtn) {
+        const qid = optBtn.dataset.qid;
+        const chosenIdx = Number(optBtn.dataset.idx);
+        const q = findListeningQuestion(qid);
+        if (!q) return;
+
+        quizAnswers[qid] = chosenIdx;
+        const isCorrect = chosenIdx === q.correct;
+
+        if (isCorrect) {
+          SoundFX.playCorrect();
+        } else {
+          SoundFX.playWrong();
+        }
+
+        const optsWrap = document.getElementById(`qopts-${qid}`);
+        optsWrap.querySelectorAll(".quiz-opt-btn").forEach((btn, idx) => {
+          btn.classList.remove("correct", "wrong");
+          if (idx === q.correct) {
+            btn.classList.add("correct");
+          } else if (idx === chosenIdx && !isCorrect) {
+            btn.classList.add("wrong");
+          }
+        });
+
+        const fbBox = document.getElementById(`qfb-${qid}`);
+        const correctLetter = String.fromCharCode(65 + q.correct);
+        fbBox.className = `quiz-feedback show ${isCorrect ? "ok" : "no"}`;
+        fbBox.innerHTML = `
+          <strong>${isCorrect ? "✅ Chính xác! Tuyệt vời." : `❌ Chưa đúng (Đáp án đúng: ${correctLetter}).`}</strong>
+          <div style="margin-top:4px;">${q.explanation}</div>
+        `;
+
+        updateHeaderStats();
+      }
+    });
+
+    // =========================================================================
+    // LOGIC TAB 4: LUYỆN ĐẶT CÂU / DỊCH VIỆT - ANH
+    // =========================================================================
+    function renderWritingSection() {
+      const container = document.getElementById("writingContainer");
+      container.innerHTML = WRITING_TASKS.map((task, idx) => `
+        <div class="write-card">
+          <div class="write-top">
+            <span class="write-num">Câu ${idx + 1} / ${WRITING_TASKS.length}</span>
+            <span class="target-keyword-pill">Từ khóa: ${task.keyword}</span>
+          </div>
+
+          <div class="vi-prompt-text">“${task.viPrompt}”</div>
+
+          <textarea
+            class="write-textarea"
+            id="input-${task.wid}"
+            placeholder="Nhập câu dịch tiếng Anh của bạn tại đây..."
+          ></textarea>
+
+          <div>
+            <button type="button" class="btn-check-sentence" data-check-wid="${task.wid}">
+              ✨ Kiểm tra &amp; Xem gợi ý
+            </button>
+          </div>
+
+          <div class="write-result-box" id="res-${task.wid}"></div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("writingContainer").addEventListener("click", (e) => {
+      const checkBtn = e.target.closest("[data-check-wid]");
+      if (checkBtn) {
+        const wid = checkBtn.dataset.checkWid;
+        const task = WRITING_TASKS.find((t) => t.wid === wid);
+        if (!task) return;
+
+        const userText = document.getElementById(`input-${wid}`).value.trim();
+        const resBox = document.getElementById(`res-${wid}`);
+        const hasKeyword = userText.toLowerCase().includes(task.keyword.toLowerCase());
+
+        let statusHtml = "";
+        if (!userText) {
+          SoundFX.playWrong();
+          statusHtml = `<div class="kw-check-status missing">💡 Bạn chưa nhập câu nào — Hãy tham khảo câu mẫu bên dưới nhé!</div>`;
+        } else if (hasKeyword && userText.split(/\s+/).length >= 4) {
+          SoundFX.playCorrect();
+          statusHtml = `<div class="kw-check-status found">✅ Tuyệt vời! Bạn đã sử dụng chính xác từ khóa “${task.keyword}”.</div>`;
+        } else {
+          SoundFX.playWrong();
+          statusHtml = `<div class="kw-check-status missing">⚠️ Lưu ý: Câu của bạn chưa có từ khóa “${task.keyword}” hoặc còn quá ngắn. Hãy đối chiếu với câu mẫu nhé!</div>`;
+        }
+
+        resBox.className = "write-result-box show";
+        resBox.innerHTML = `
+          ${statusHtml}
+          <div class="sample-answer-row">
+            <div>
+              <span style="font-size:0.8rem; color:var(--text-muted); display:block; font-weight:700;">Câu dịch mẫu chuẩn:</span>
+              <span class="sample-en">${task.sampleEn}</span>
+            </div>
+            <button type="button" class="mini-speaker" data-speak-sample="${task.sampleEn}" title="Nghe câu mẫu">🔊</button>
+          </div>
+          <div class="grammar-tip"><strong>Gợi ý cấu trúc:</strong> ${task.note}</div>
+        `;
+        return;
+      }
+
+      const speakSampleBtn = e.target.closest("[data-speak-sample]");
+      if (speakSampleBtn) {
+        NaturalVoice.speak(speakSampleBtn.dataset.speakSample, 0.95);
+      }
+    });
+
+    // Khởi tạo ứng dụng
+    renderFlashcard();
+    renderVocabTable();
+    renderListeningSection();
+    renderWritingSection();
+    updateHeaderStats();
+  </script>
+</body>
+</html>
